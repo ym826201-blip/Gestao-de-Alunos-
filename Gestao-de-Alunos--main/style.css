@@ -21,7 +21,7 @@ header p {
 }
 
 main {
-  max-width: 600px;
+  max-width: 900px;
   margin: 0 auto;
 }
 
@@ -73,4 +73,36 @@ button {
 footer {
   text-align: center;
   color: #07498d;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  color: #07498d;
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 2px solid #f38d24;
+}
+
+td {
+  padding: 10px 8px;
+  border-bottom: 1px solid #dddddd;
+}
+
+.aprovado {
+  color: #2e7d32;
+}
+
+.reprovado {
+  color: #c62828;
+}
+
+.aprovado button,
+.reprovado button {
+  background-color: #c62828;
+  padding: 5px 10px;
+  font-size: 14px;
 }

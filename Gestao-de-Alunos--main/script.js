@@ -5,8 +5,6 @@ const nota1 = document.getElementById("nota1");
 const nota2 = document.getElementById("nota2");
 
 const cadastrar = document.getElementById("enviar");
-const limpar = document.getElementById("btnLimpar");
-
 const mensagemErro = document.getElementById("mensagemErro");
 const listaAlunos = document.getElementById("listaAlunos");
 const listaVazia = document.getElementById("listaVazia");
@@ -30,80 +28,78 @@ limpar.addEventListener("click", () => {
 
 function botaoCadastrar() {
   mensagemErro.textContent = "";
-
-  if (nome.value.trim() === "") {
-    mensagemErro.textContent = "Por favor, preencha o nome completo.";
-    nome.focus();
+  if (nome.value.trim() === "" || turma.value.trim() === "") {
+    mensagemErro.textContent = "Preencha o nome e a turma.";
     return;
   }
 
-  if (
-    idade.value === "" ||
-    Number(idade.value) <= 0 ||
-    Number(idade.value) > 120
-  ) {
-    mensagemErro.textContent = "Por favor, preencha uma idade válida.";
-    idade.focus();
+  if (idade.value === "" || idade.value <= 0 || idade.value > 120) {
+    mensagemErro.textContent = "Digite uma idade válida.";
     return;
   }
 
-  if (turma.value.trim() === "") {
-    mensagemErro.textContent = "Por favor, preencha a turma.";
-    turma.focus();
+  if (nota1.value === "" || nota1.value < 0 || nota1.value > 10) {
+    mensagemErro.textContent = "Digite uma primeira nota válida.";
     return;
   }
 
-  if (
-    nota1.value === "" ||
-    Number(nota1.value) < 0 ||
-    Number(nota1.value) > 10
-  ) {
-    mensagemErro.textContent = "Preencha uma primeira nota válida.";
-    nota1.focus();
-    return;
-  }
-
-  if (
-    nota2.value === "" ||
-    Number(nota2.value) < 0 ||
-    Number(nota2.value) > 10
-  ) {
-    mensagemErro.textContent = "Preencha uma segunda nota válida.";
-    nota2.focus();
+  if (nota2.value === "" || nota2.value < 0 || nota2.value > 10) {
+    mensagemErro.textContent = "Digite uma segunda nota válida.";
     return;
   }
 
   const media = (Number(nota1.value) + Number(nota2.value)) / 2;
-
-  let situacao = "";
+  let situacao = "Reprovado";
 
   if (media >= 7) {
     situacao = "Aprovado";
     aprovados++;
   } else {
-    situacao = "Reprovado";
     reprovados++;
   }
 
   total++;
 
-  const aluno = document.createElement("p");
+  const aluno = document.createElement("tr");
+  const dados = [
+    nome.value,
+    idade.value,
+    turma.value,
+    nota1.value,
+    nota2.value,
+    media.toFixed(1),
+    situacao,
+  ];
 
-  aluno.textContent =
-    nome.value +
-    " - " +
-    idade.value +
-    " anos - " +
-    turma.value +
-    " - Média: " +
-    media.toFixed(1) +
-    " - " +
-    situacao;
+  for (let i = 0; i < dados.length; i++) {
+    const coluna = document.createElement("td");
+    coluna.textContent = dados[i];
+    aluno.appendChild(coluna);
+  }
 
+  const acao = document.createElement("td");
+  const excluir = document.createElement("button");
+  excluir.textContent = "Excluir";
+
+  excluir.addEventListener("click", () => {
+    aluno.remove();
+    total--;
+
+    if (situacao === "Aprovado") aprovados--;
+    else reprovados--;
+
+    atualizarTotais();
+
+    if (total === 0) {
+      listaVazia.textContent = "Nenhum estudante cadastrado ainda.";
+    }
+  });
+
+  acao.appendChild(excluir);
+  aluno.appendChild(acao);
   listaAlunos.appendChild(aluno);
 
   listaVazia.textContent = "";
-
   nome.value = "";
   idade.value = "";
   turma.value = "";
