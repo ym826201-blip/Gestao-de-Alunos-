@@ -22,12 +22,15 @@ cadastrar.addEventListener("click", (event) => {
   botaoCadastrar();
 });
 
+const limpar = document.getElementById("btnLimpar");
+
 limpar.addEventListener("click", () => {
   mensagemErro.textContent = "";
 });
 
 function botaoCadastrar() {
   mensagemErro.textContent = "";
+
   if (nome.value.trim() === "" || turma.value.trim() === "") {
     mensagemErro.textContent = "Preencha o nome e a turma.";
     return;
@@ -49,6 +52,7 @@ function botaoCadastrar() {
   }
 
   const media = (Number(nota1.value) + Number(nota2.value)) / 2;
+
   let situacao = "Reprovado";
 
   if (media >= 7) {
@@ -61,6 +65,7 @@ function botaoCadastrar() {
   total++;
 
   const aluno = document.createElement("tr");
+
   const dados = [
     nome.value,
     idade.value,
@@ -74,11 +79,21 @@ function botaoCadastrar() {
   for (let i = 0; i < dados.length; i++) {
     const coluna = document.createElement("td");
     coluna.textContent = dados[i];
+
+    if (i === 6) {
+      if (situacao === "Aprovado") {
+        coluna.classList.add("aprovado");
+      } else {
+        coluna.classList.add("reprovado");
+      }
+    }
+
     aluno.appendChild(coluna);
   }
 
   const acao = document.createElement("td");
   const excluir = document.createElement("button");
+
   excluir.textContent = "Excluir";
 
   excluir.addEventListener("click", () => {
@@ -97,9 +112,11 @@ function botaoCadastrar() {
 
   acao.appendChild(excluir);
   aluno.appendChild(acao);
+
   listaAlunos.appendChild(aluno);
 
   listaVazia.textContent = "";
+
   nome.value = "";
   idade.value = "";
   turma.value = "";
